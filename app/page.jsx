@@ -4,7 +4,7 @@
 import { useState } from "react";
 import {
   Terminal, Search, Copy, Shield,
-  Activity, Zap, Github, Radio
+  Activity, Zap, Radio
 } from "lucide-react";
 
 export default function Home() {
@@ -48,19 +48,25 @@ export default function Home() {
 
       const data = await response.json();
 
+      if (!response.ok) {
+        throw new Error(data.message || "API request failed");
+      }
+
       setResult(data);
+
       addLog(data.status
         ? "SCAN COMPLETED SUCCESSFULLY"
         : "SCAN FAILED"
       );
 
-    } catch {
+    } catch (error) {
       setResult({
         status: false,
-        message: "Connection error"
+        message: error.message || "Connection error"
       });
 
       addLog("CONNECTION ERROR");
+
     } finally {
       setLoading(false);
     }
@@ -69,12 +75,21 @@ export default function Home() {
   async function copyResult() {
     if (!result) return;
 
-    await navigator.clipboard.writeText(
-      JSON.stringify(result, null, 2)
-    );
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify(result, null, 2)
+      );
 
-    setCopied(true);
+      setCopied(true);
+      addLog("RESULT COPIED TO CLIPBOARD");
+
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      addLog("COPY FAILED");
+    }
   }
+
+  const details = result?.result;
 
   return (
     <main className="main">
@@ -169,7 +184,7 @@ export default function Home() {
             <div className="result-head">
               <span>
                 <Zap size={17}/>
-                API RESPONSE
+                SCAN RESULTS
               </span>
 
               <button onClick={copyResult}>
@@ -178,7 +193,64 @@ export default function Home() {
               </button>
             </div>
 
-            <pre>{JSON.stringify(result, null, 2)}</pre>
+            {result.status && details ? (
+              <div className="result-details">
+
+                <div className="detail-item">
+                  <span>CHAT ID</span>
+                  <strong>{details.chat_id || "N/A"}</strong>
+                </div>
+
+                <div className="detail-item">
+                  <span>USERNAME</span>
+                  <strong>
+                    {details.username
+                      ? `@${details.username}`
+                      : "N/A"}
+                  </strong>
+                </div>
+
+                <div className="detail-item">
+                  <span>CHAT TYPE</span>
+                  <strong>{details.type || "N/A"}</strong>
+                </div>
+
+                <div className="detail-item">
+                  <span>TITLE</span>
+                  <strong>{details.title || "N/A"}</strong>
+                </div>
+
+                <div className="detail-item">
+                  <span>API STATUS</span>
+                  <strong className="green">
+                    SUCCESS
+                  </strong>
+                </div>
+
+                <div className="detail-item">
+                  <span>DEVELOPER</span>
+                  <strong>{result.developer || "N/A"}</strong>
+                </div>
+
+                {details.msg && (
+                  <div className="detail-item">
+                    <span>MESSAGE</span>
+                    <strong>{details.msg}</strong>
+                  </div>
+                )}
+
+                <p className="api-note">
+                  Note: Chat ID is a Telegram identifier,
+                  not necessarily a mobile number.
+                  This API response does not contain a phone number.
+                </p>
+
+              </div>
+            ) : (
+              <pre>
+                {JSON.stringify(result, null, 2)}
+              </pre>
+            )}
           </div>
         )}
 
