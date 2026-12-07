@@ -1,0 +1,382 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #030806;
+  color: #e5fff0;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.main {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 40%, #07351e 0%, #030806 65%);
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#00ff8810 1px, transparent 1px),
+    linear-gradient(90deg, #00ff8810 1px, transparent 1px);
+  background-size: 35px 35px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.scanline {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    transparent 50%,
+    #00ff8808 50%
+  );
+  background-size: 100% 4px;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  border-bottom: 1px solid #00ff8825;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00ff88;
+  font: 800 19px Orbitron;
+}
+
+.green {
+  color: white;
+}
+
+.online {
+  color: #00ff88;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00ff88;
+  animation: blink 1s infinite;
+}
+
+.hero {
+  width: min(550px, 92%);
+  margin: 75px auto 40px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #00ff88;
+  font-size: 10px;
+  border: 1px solid #00ff8840;
+  padding: 9px 15px;
+  border-radius: 30px;
+}
+
+h1 {
+  font: 800 clamp(38px, 10vw, 65px) Orbitron;
+  margin-top: 25px;
+  letter-spacing: -2px;
+  text-shadow: 0 0 30px #00ff8840;
+}
+
+h1 span {
+  color: #00ff88;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #6a9a7c;
+  margin: 15px 0 35px;
+}
+
+.scanner-card,
+.terminal,
+.result {
+  background: #07120d;
+  border: 1px solid #00ff8840;
+  border-radius: 12px;
+  box-shadow: 0 0 30px #00ff8810;
+  padding: 23px;
+  text-align: left;
+}
+
+.card-head,
+.card-head div,
+.result-head,
+.result-head span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-head div {
+  justify-content: flex-start;
+  gap: 10px;
+  color: #00ff88;
+  font-size: 13px;
+}
+
+.version {
+  color: #507b60;
+  font-size: 11px;
+}
+
+label {
+  display: block;
+  color: #8cb99a;
+  font-size: 11px;
+  margin: 27px 0 12px;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: #020805;
+  border: 1px solid #00ff8850;
+  border-radius: 7px;
+  padding: 0 14px;
+  height: 55px;
+}
+
+.prefix {
+  color: #00ff88;
+  margin-right: 12px;
+}
+
+input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff88;
+  font: 15px 'Share Tech Mono';
+}
+
+input::placeholder {
+  color: #456451;
+}
+
+.scan-btn {
+  width: 100%;
+  height: 53px;
+  margin-top: 20px;
+  border: 1px solid #00ff88;
+  border-radius: 7px;
+  background: #00ff88;
+  color: #001a0c;
+  font: 800 13px Orbitron;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.scan-btn:hover {
+  background: transparent;
+  color: #00ff88;
+  box-shadow: 0 0 25px #00ff8840;
+}
+
+.scan-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.security {
+  color: #628c70;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.terminal {
+  margin-top: 22px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.terminal-head {
+  background: #0b1c12;
+  border-bottom: 1px solid #00ff8825;
+  padding: 13px 17px;
+  display: flex;
+  justify-content: space-between;
+  color: #00ff88;
+  font-size: 10px;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.terminal-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+}
+
+.terminal-body {
+  padding: 20px;
+  min-height: 120px;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.log {
+  color: #86ad91;
+  animation: appear .3s ease;
+}
+
+.log span {
+  color: #00ff88;
+}
+
+.cursor {
+  color: #00ff88;
+  animation: blink .8s infinite;
+}
+
+.result {
+  margin-top: 22px;
+  animation: appear .4s ease;
+}
+
+.result-head {
+  border-bottom: 1px solid #00ff8830;
+  padding-bottom: 15px;
+  color: #00ff88;
+  font-size: 13px;
+}
+
+.result-head span {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.result-head button {
+  background: #00ff8815;
+  color: #00ff88;
+  border: 1px solid #00ff8840;
+  border-radius: 5px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+pre {
+  color: #9bffbb;
+  font-size: 11px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-top: 18px;
+  line-height: 1.8;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 35px 0;
+}
+
+.features div {
+  color: #65977a;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.features svg {
+  width: 15px;
+  color: #00ff88;
+}
+
+footer {
+  border-top: 1px solid #00ff8820;
+  padding: 23px 7%;
+  display: flex;
+  justify-content: space-between;
+  color: #557460;
+  font-size: 9px;
+}
+
+.spin {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  50% { opacity: .25; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 480px) {
+  .hero {
+    margin-top: 55px;
+  }
+
+  .features {
+    gap: 13px;
+  }
+
+  .features div {
+    font-size: 8px;
+  }
+
+  footer {
+    gap: 12px;
+    font-size: 8px;
+  }
+
+  .scanner-card {
+    padding: 17px;
+  }
+}
